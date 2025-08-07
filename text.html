@@ -1,0 +1,1323 @@
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Money Made Simple
+  </title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <style>
+   * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f5f5f7;
+    color: #000;
+  }
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+  header {
+    background: #f5f5f7;
+    box-shadow: 0 0 15px rgb(0 0 0 / 0.05);
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #1a1a1a;
+    color: #fff;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 32px;
+    text-align: center;
+    user-select: none;
+  }
+  nav {
+    flex: 1;
+    margin-left: 40px;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    padding: 0;
+    margin: 0;
+    justify-content: center;
+  }
+  nav ul li {
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.2;
+    color: #000;
+  }
+  nav ul li a {
+    color: #000;
+    font-weight: 500;
+  }
+  .auth {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-weight: 500;
+    font-size: 14px;
+  }
+  .auth .login {
+    cursor: pointer;
+    color: #000;
+  }
+  .auth .signup {
+    background: #8a4fff;
+    color: #fff;
+    border-radius: 15px;
+    padding: 8px 20px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+    border: none;
+  }
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+  .hero {
+    background: #f0eff3;
+    border-radius: 0 0 0 40px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 40px 40px 40px 60px;
+    gap: 40px;
+    position: relative;
+  }
+  .hero-text {
+    flex: 1 1 320px;
+    max-width: 600px;
+  }
+  .hero-text h1 {
+    font-weight: 700;
+    font-size: 48px;
+    line-height: 1.1;
+    margin: 0 0 20px 0;
+    color: #000;
+  }
+  .hero-text p {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #5a5a5a;
+    margin: 0 0 30px 0;
+  }
+  .hero-buttons {
+    display: flex;
+    gap: 15px;
+  }
+  .btn-primary {
+    background: #8a4fff;
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 12px 28px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-secondary {
+    background: transparent;
+    border: 1.5px solid #c4c4c4;
+    border-radius: 12px;
+    color: #000;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 12px 28px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .hero-image-container {
+    flex: 1 1 320px;
+    max-width: 480px;
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .hero-image-container img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.1);
+    transform: rotate(-10deg);
+  }
+  .hero-rock {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    max-width: 480px;
+    max-height: 400px;
+    user-select: none;
+    pointer-events: none;
+    z-index: -1;
+    transform: translateX(20px);
+  }
+  .partners-section {
+    text-align: center;
+    margin-top: 60px;
+  }
+  .partners-section p {
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 30px;
+    color: #000;
+  }
+  .partners-logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px 30px;
+    align-items: center;
+  }
+  .partners-logos img {
+    height: 24px;
+    width: auto;
+    user-select: none;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero {
+      padding: 30px 20px 30px 20px;
+      border-radius: 0 0 0 30px;
+      gap: 30px;
+    }
+    .hero-text h1 {
+      font-size: 36px;
+    }
+    .hero-image-container {
+      max-width: 360px;
+      justify-content: center;
+    }
+    .hero-rock {
+      max-width: 360px;
+      max-height: 300px;
+      transform: translateX(10px);
+    }
+  }
+  @media (max-width: 600px) {
+    header {
+      padding: 15px 20px;
+    }
+    nav ul {
+      gap: 15px;
+      font-size: 13px;
+    }
+    .auth {
+      gap: 10px;
+      font-size: 13px;
+    }
+    .hero {
+      flex-direction: column;
+      border-radius: 0 0 0 20px;
+      padding: 30px 20px 30px 20px;
+      gap: 20px;
+    }
+    .hero-text {
+      max-width: 100%;
+    }
+    .hero-text h1 {
+      font-size: 28px;
+    }
+    .hero-buttons {
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-primary, .btn-secondary {
+      width: 100%;
+      text-align: center;
+      padding: 12px 0;
+    }
+    .hero-image-container {
+      max-width: 280px;
+      justify-content: center;
+    }
+    .hero-rock {
+      max-width: 280px;
+      max-height: 230px;
+      transform: translateX(5px);
+    }
+    .partners-logos {
+      gap: 20px 15px;
+    }
+    .partners-logos img {
+      height: 20px;
+    }
+  }
+  </style>
+ </head>
+ <body>
+  <header>
+   <div aria-label="Logo with letter b" class="logo">
+    b
+   </div>
+   <nav>
+    <ul>
+     <li>
+      <a href="#">
+       Home
+      </a>
+     </li>
+     <li>
+      <a href="#">
+       How it works
+      </a>
+     </li>
+     <li>
+      <a href="#">
+       Services
+      </a>
+     </li>
+     <li>
+      <a href="#">
+       Connect
+      </a>
+     </li>
+    </ul>
+   </nav>
+   <div class="auth">
+    <div class="login" tabindex="0">
+     Login
+    </div>
+    <button class="signup" type="button">
+     Signup
+    </button>
+   </div>
+  </header>
+  <main>
+   <section aria-label="Hero section with headline, description, buttons and phone image" class="hero">
+    <div class="hero-text">
+     <h1>
+      Money made Simple,
+      <br/>
+      Decisions made
+      <br/>
+      Smarter.
+     </h1>
+     <p>
+      Your all-in-one platform for smarter money management—track your spending, set achievable financial goals, and make informed decisions with confidence and ease.
+     </p>
+     <div class="hero-buttons">
+      <button class="btn-primary" type="button">
+       Get Started
+      </button>
+      <button class="btn-secondary" type="button">
+       See Details
+      </button>
+     </div>
+    </div>
+    <div aria-label="Mobile phone screen showing financial app interface" class="hero-image-container">
+     <img alt="Mobile phone tilted with financial app interface showing balance, send money, receive money, invest money, and credit card management" height="600" src="https://storage.googleapis.com/a1aa/image/75a9982c-d66f-452b-1ec0-aa3f9b26c53b.jpg" width="480"/>
+     <img alt="Large dark gray rock behind the mobile phone" aria-hidden="true" class="hero-rock" height="400" src="https://storage.googleapis.com/a1aa/image/bbe89c22-15d9-473b-e50e-81f8f494693b.jpg" width="480"/>
+    </div>
+   </section>
+   <section aria-label="Partners logos section" class="partners-section">
+    <p>
+     Over 32k+ software businesses growing with D-agency.
+    </p>
+    <div class="partners-logos">
+     <img alt="OpenZeppelin logo" height="24" src="https://storage.googleapis.com/a1aa/image/09149385-9cc3-4157-eeae-8d9ccd67c7b3.jpg" width="80"/>
+     <img alt="Oracle logo in red" height="24" src="https://storage.googleapis.com/a1aa/image/3bb94d6e-c0e4-4761-6bc3-3e0865ecdad2.jpg" width="80"/>
+     <img alt="Morpheus logo with red and blue circle" height="24" src="https://storage.googleapis.com/a1aa/image/70440c8f-3ded-4619-e412-26cc8d94cb97.jpg" width="80"/>
+     <img alt="Samsung logo in dark blue" height="24" src="https://storage.googleapis.com/a1aa/image/550a832a-7093-43bb-e118-5302846c28b8.jpg" width="80"/>
+     <img alt="Monday.com logo with colorful stripes" height="24" src="https://storage.googleapis.com/a1aa/image/ef019060-b468-47ce-56db-9f8a97976747.jpg" width="80"/>
+     <img alt="Segment logo in green" height="24" src="https://storage.googleapis.com/a1aa/image/1ec56914-bc5b-4d52-b433-c1fc132bc8ea.jpg" width="80"/>
+     <img alt="Protonet logo in orange hexagon shape" height="24" src="https://storage.googleapis.com/a1aa/image/9cd3a5d8-9538-4e65-c3fb-e61105e8ed19.jpg" width="80"/>
+    </div>
+   </section>
+  </main>
+ </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Financial Growth
+  </title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet"/>
+  <style>
+   * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f3fc;
+    color: #000000;
+  }
+  .container {
+    max-width: 960px;
+    margin: 20px auto 40px;
+    padding: 0 20px;
+  }
+  .top-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    background-color: #f4f3fc;
+    border-radius: 16px;
+    padding: 24px 24px 24px 24px;
+  }
+  .top-left {
+    flex: 1 1 280px;
+    min-width: 280px;
+    position: relative;
+    border-radius: 16px;
+    background-color: #f4f3fc;
+  }
+  .top-left img {
+    width: 100%;
+    border-radius: 16px;
+    max-width: 320px;
+    height: auto;
+    display: block;
+  }
+  .stock-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: #2a1a57;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #fff;
+    max-width: max-content;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .stock-badge .percent {
+    background: #7c4dff;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #fff;
+  }
+  .top-right {
+    flex: 1 1 320px;
+    min-width: 280px;
+    padding-left: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .top-right h1 {
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.2;
+    margin: 0 0 12px 0;
+  }
+  .top-right p.description {
+    font-weight: 400;
+    font-size: 14px;
+    color: #6e6e6e;
+    margin: 0 0 20px 0;
+    line-height: 1.4;
+  }
+  .top-right ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 24px 0;
+  }
+  .top-right ul li {
+    font-weight: 400;
+    font-size: 16px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    color: #000;
+  }
+  .top-right ul li::before {
+    content: "›";
+    color: #7c4dff;
+    font-weight: 600;
+    margin-right: 8px;
+    font-size: 18px;
+    line-height: 1;
+  }
+  .btn-details {
+    background-color: #7c4dff;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 10px 24px;
+    cursor: pointer;
+    width: max-content;
+    align-self: flex-start;
+    transition: background-color 0.3s ease;
+  }
+  .btn-details:hover {
+    background-color: #5a33cc;
+  }
+
+  .bottom-section {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .bottom-left, .bottom-right {
+    background-color: #f4f3fc;
+    border-radius: 16px;
+    padding: 24px 24px 24px 24px;
+    flex: 1 1 320px;
+    min-width: 280px;
+  }
+  .bottom-left h2 {
+    font-weight: 600;
+    font-size: 24px;
+    margin: 0 0 12px 0;
+    line-height: 1.2;
+  }
+  .bottom-left p.description {
+    font-weight: 400;
+    font-size: 14px;
+    color: #6e6e6e;
+    margin: 0 0 20px 0;
+    line-height: 1.4;
+  }
+  .bottom-left ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .bottom-left ul li {
+    font-weight: 400;
+    font-size: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    color: #000;
+  }
+  .bottom-left ul li::before {
+    content: "›";
+    color: #7c4dff;
+    font-weight: 600;
+    margin-right: 8px;
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .bottom-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .phone-container {
+    position: relative;
+    max-width: 320px;
+    width: 100%;
+  }
+  .phone-container img.phone {
+    width: 100%;
+    border-radius: 40px;
+    display: block;
+  }
+  .phone-badge {
+    position: absolute;
+    top: 90px;
+    right: 20px;
+    background: #2a1a57;
+    border-radius: 12px;
+    padding: 16px 20px;
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+    max-width: 180px;
+    line-height: 1.2;
+    box-shadow: 0 4px 8px rgb(42 26 87 / 0.3);
+  }
+  .phone-badge .saved-amount {
+    margin-top: 6px;
+    background: #7c4dff;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .phone-badge .saved-amount .icon {
+    font-size: 14px;
+  }
+
+  @media (max-width: 720px) {
+    .top-section {
+      flex-direction: column;
+      padding: 20px 20px 20px 20px;
+    }
+    .top-left, .top-right {
+      min-width: 100%;
+      padding-left: 0;
+    }
+    .bottom-section {
+      flex-direction: column;
+    }
+    .bottom-left, .bottom-right {
+      min-width: 100%;
+    }
+    .phone-badge {
+      top: 70px;
+      right: 16px;
+      max-width: 160px;
+      font-size: 14px;
+      padding: 12px 16px;
+    }
+    .phone-badge .saved-amount {
+      font-size: 12px;
+      padding: 4px 10px;
+    }
+  }
+  </style>
+ </head>
+ <body>
+  <div class="container">
+   <section aria-label="Financial control introduction" class="top-section">
+    <div class="top-left">
+     <img alt="Man in black suit holding laptop and looking at screen" height="400" src="https://storage.googleapis.com/a1aa/image/aaa02060-3063-477e-8e86-627a4cb5e6cf.jpg" width="320"/>
+     <div aria-label="Stock increase notification" class="stock-badge">
+      Your Stocks went up by
+      <span class="percent">
+       6%
+      </span>
+     </div>
+    </div>
+    <div class="top-right">
+     <h1>
+      Take Control Of Your Financial Future
+     </h1>
+     <p class="description">
+      Build Better Habits, Manage Your Money With Confidence, And Move Toward The Future You Deserve.
+     </p>
+     <ul>
+      <li>
+       Instant Payment Insights
+      </li>
+      <li>
+       Track Payments Instantly
+      </li>
+     </ul>
+     <button class="btn-details" type="button">
+      See Details
+     </button>
+    </div>
+   </section>
+   <section aria-label="Smart tools for financial growth" class="bottom-section">
+    <div class="bottom-left">
+     <h2>
+      Track your Growth using our Smart Tools
+     </h2>
+     <p class="description">
+      Track Your Financial Growth With Ease Using Our Smart Tools. From Monitoring Your Expenses To Measuring Progress On Your Goals.
+     </p>
+     <ul>
+      <li>
+       Personalized Insights
+      </li>
+      <li>
+       Goal Progress Monitoring
+      </li>
+      <li>
+       Real-Time Expense Tracking
+      </li>
+      <li>
+       Monthly Reports &amp; Summaries
+      </li>
+     </ul>
+    </div>
+    <div class="bottom-right">
+     <div aria-label="Mobile app financial summary" class="phone-container">
+      <img alt="Mobile phone screen showing financial app with income and payments history" class="phone" height="640" src="https://storage.googleapis.com/a1aa/image/7addb602-10e0-4656-5a83-5efd21dba149.jpg" width="320"/>
+      <div class="phone-badge" role="alert">
+       Jon, you’ve saved $88.02
+       <div class="saved-amount">
+        <span aria-hidden="true" class="icon">
+         💰
+        </span>
+        $2,400.03
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </div>
+ </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Finance App FAQ Section
+  </title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet"/>
+  <style>
+   * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #fff;
+    color: #000;
+  }
+  .app-section {
+    background: #f2f2fc;
+    border-radius: 12px;
+    margin: 0 16px 40px;
+    padding: 24px 16px 24px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+    justify-content: center;
+  }
+  .app-image-container {
+    flex: 1 1 280px;
+    max-width: 400px;
+    position: relative;
+    min-width: 280px;
+  }
+  .app-image-container img.phone {
+    width: 100%;
+    height: auto;
+    border-radius: 24px;
+    display: block;
+  }
+  .app-popup {
+    position: absolute;
+    top: 40%;
+    left: 60%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgb(0 0 0 / 0.1);
+    width: 180px;
+    font-size: 14px;
+    color: #222;
+    font-weight: 500;
+  }
+  .app-popup-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 16px 8px 16px;
+    font-weight: 600;
+    font-size: 14px;
+    border-bottom: 1px solid #eee;
+  }
+  .app-popup-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 16px;
+    align-items: center;
+  }
+  .currency-icon {
+    background: #6a5ce6;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 14px;
+    line-height: 20px;
+    text-align: center;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+  .currency-text {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    color: #4a4a4a;
+  }
+  .app-text-container {
+    flex: 1 1 280px;
+    max-width: 480px;
+    min-width: 280px;
+  }
+  .app-text-container h2 {
+    font-weight: 600;
+    font-size: 28px;
+    margin: 0 0 12px 0;
+    line-height: 1.1;
+  }
+  .app-text-container p {
+    font-weight: 400;
+    font-size: 14px;
+    color: #4a4a4a;
+    margin: 0 0 20px 0;
+    line-height: 1.4;
+  }
+  .btn-download {
+    background: #6a5ce6;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.3s ease;
+  }
+  .btn-download:hover,
+  .btn-download:focus {
+    background: #5848c2;
+    outline: none;
+  }
+  .faq-section {
+    max-width: 720px;
+    margin: 0 auto 64px;
+    padding: 0 16px;
+  }
+  .faq-title {
+    font-weight: 700;
+    font-size: 32px;
+    text-align: center;
+    margin: 48px 0 40px 0;
+    line-height: 1.1;
+  }
+  .faq-item {
+    border-bottom: 1px solid #ddd;
+    padding: 16px 0;
+  }
+  .faq-question {
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+  }
+  .faq-question svg {
+    width: 14px;
+    height: 14px;
+    fill: #222;
+    transition: transform 0.3s ease;
+  }
+  .faq-question.open svg {
+    transform: rotate(180deg);
+  }
+  .faq-answer {
+    font-weight: 400;
+    font-size: 13px;
+    color: #7a7a7a;
+    margin-top: 8px;
+    line-height: 1.4;
+  }
+  @media (max-width: 720px) {
+    .app-section {
+      flex-direction: column;
+      padding: 24px 12px 24px 12px;
+    }
+    .app-text-container {
+      max-width: 100%;
+      text-align: center;
+    }
+    .app-popup {
+      position: static;
+      transform: none;
+      margin: 16px auto 0 auto;
+      width: 90%;
+      max-width: 280px;
+    }
+  }
+  </style>
+ </head>
+ <body>
+  <section aria-label="Finance app promotion" class="app-section">
+   <div class="app-image-container">
+    <img alt="Smartphone screen showing finance app with total balance, cashback saved, and markets including Bitcoin price" class="phone" height="320" src="https://storage.googleapis.com/a1aa/image/5b5fe480-acae-423b-c893-89803dd91818.jpg" width="400"/>
+    <div aria-label="Currency exchange rates popup" class="app-popup" role="dialog">
+     <div class="app-popup-header">
+      Currentcie
+      <span>
+       Buy
+      </span>
+     </div>
+     <div class="app-popup-row">
+      <div class="currency-text">
+       <div class="currency-icon">
+        $
+       </div>
+       USD
+      </div>
+      <div>
+       $79,92
+      </div>
+     </div>
+     <div class="app-popup-row">
+      <div class="currency-text">
+       <div class="currency-icon">
+        $
+       </div>
+       USD
+      </div>
+      <div>
+       $79,92
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="app-text-container">
+    <h2>
+     Manage All your Finances from 1 App
+    </h2>
+    <p>
+     Your all-in-one solution to smarter money management. Track spending, set goals, and make informed financial decisions with clarity and ease.
+    </p>
+    <button class="btn-download" type="button">
+     Download App
+    </button>
+   </div>
+  </section>
+  <section aria-label="Frequently Asked Questions" class="faq-section">
+   <h1 class="faq-title">
+    Frequently Asked Questions
+   </h1>
+   <div class="faq-item">
+    <button aria-controls="faq1" aria-expanded="false" class="faq-question" id="faq1-btn">
+     What can I do with your platform?
+     <svg aria-hidden="true" viewbox="0 0 24 24">
+      <path d="M7 10l5 5 5-5z">
+      </path>
+     </svg>
+    </button>
+    <div class="faq-answer" hidden="" id="faq1">
+     <!-- No answer text visible for this question in screenshot -->
+    </div>
+   </div>
+   <div class="faq-item">
+    <button aria-controls="faq2" aria-expanded="true" class="faq-question" id="faq2-btn">
+     Is my financial data safe and secure?
+     <svg aria-hidden="true" viewbox="0 0 24 24">
+      <path d="M7 10l5 5 5-5z">
+      </path>
+     </svg>
+    </button>
+    <div class="faq-answer" id="faq2">
+     Absolutely. We use industry-standard encryption and multi-factor authentication to keep your personal and financial information protected at all times.
+    </div>
+   </div>
+   <div class="faq-item">
+    <button aria-controls="faq3" aria-expanded="false" class="faq-question" id="faq3-btn">
+     Do I need to connect my bank accounts to use this app?
+     <svg aria-hidden="true" viewbox="0 0 24 24">
+      <path d="M7 10l5 5 5-5z">
+      </path>
+     </svg>
+    </button>
+    <div class="faq-answer" hidden="" id="faq3">
+     <!-- No answer text visible for this question in screenshot -->
+    </div>
+   </div>
+   <div class="faq-item">
+    <button aria-controls="faq4" aria-expanded="false" class="faq-question" id="faq4-btn">
+     Can I set financial goals and monitor progress?
+     <svg aria-hidden="true" viewbox="0 0 24 24">
+      <path d="M7 10l5 5 5-5z">
+      </path>
+     </svg>
+    </button>
+    <div class="faq-answer" hidden="" id="faq4">
+     <!-- No answer text visible for this question in screenshot -->
+    </div>
+   </div>
+  </section>
+  <script>
+   // FAQ toggle logic
+  document.querySelectorAll('.faq-question').forEach(button => {
+    button.addEventListener('click', () => {
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      const answerId = button.getAttribute('aria-controls');
+      const answer = document.getElementById(answerId);
+
+      if (expanded) {
+        button.setAttribute('aria-expanded', 'false');
+        button.classList.remove('open');
+        answer.hidden = true;
+      } else {
+        // Close all others
+        document.querySelectorAll('.faq-question').forEach(btn => {
+          btn.setAttribute('aria-expanded', 'false');
+          btn.classList.remove('open');
+        });
+        document.querySelectorAll('.faq-answer').forEach(ans => {
+          ans.hidden = true;
+        });
+
+        // Open this one
+        button.setAttribute('aria-expanded', 'true');
+        button.classList.add('open');
+        answer.hidden = false;
+      }
+    });
+  });
+
+  // On page load, open the second FAQ item as shown in screenshot
+  window.addEventListener('DOMContentLoaded', () => {
+    const secondBtn = document.getElementById('faq2-btn');
+    const secondAnswer = document.getElementById('faq2');
+    secondBtn.setAttribute('aria-expanded', 'true');
+    secondBtn.classList.add('open');
+    secondAnswer.hidden = false;
+  });
+  </script>
+ </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Footer Subscribe Section</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #e0e0e0;
+    color: #000;
+  }
+  .footer-subscribe-section {
+    max-width: 1200px;
+    margin: 0 auto 40px;
+    padding: 0 20px;
+  }
+  .subscribe-container {
+    background-color: #2e1460;
+    border-radius: 20px;
+    padding: 32px 40px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .subscribe-text {
+    color: #fff;
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.2;
+    flex: 1 1 300px;
+    min-width: 280px;
+  }
+  .subscribe-subtext {
+    color: #dcdcdc;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.4;
+    margin-top: 8px;
+    max-width: 480px;
+  }
+  .subscribe-button {
+    background-color: #7a4dff;
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 12px 28px;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+    transition: background-color 0.3s ease;
+  }
+  .subscribe-button:hover,
+  .subscribe-button:focus {
+    background-color: #6a3ee6;
+    outline: none;
+  }
+
+  .footer-main {
+    background-color: #f5f3ff;
+    padding: 48px 20px 60px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .footer-column {
+    min-width: 180px;
+    flex: 1 1 180px;
+  }
+  .footer-column.logo-col {
+    flex: 1 1 280px;
+    max-width: 280px;
+  }
+  .footer-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #2e1460;
+    color: #fff;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 32px;
+    text-align: center;
+    user-select: none;
+  }
+  .footer-logo img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  .footer-logo-text {
+    margin-top: 12px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.4;
+    max-width: 260px;
+  }
+  .social-icons {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+  }
+  .social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background-color: #000;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+  }
+  .social-icons a:hover,
+  .social-icons a:focus {
+    background-color: #4a4a4a;
+    outline: none;
+  }
+
+  .footer-column h3 {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  .footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .footer-column ul li {
+    margin-bottom: 14px;
+  }
+  .footer-column ul li a {
+    font-weight: 400;
+    font-size: 14px;
+    color: #000;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  .footer-column ul li a:hover,
+  .footer-column ul li a:focus {
+    color: #7a4dff;
+    outline: none;
+  }
+
+  .footer-contact {
+    min-width: 220px;
+    flex: 1 1 220px;
+  }
+  .footer-contact h3 {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  .footer-contact form {
+    display: flex;
+    max-width: 280px;
+  }
+  .footer-contact input[type="email"] {
+    flex-grow: 1;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    outline-offset: 2px;
+  }
+  .footer-contact button {
+    background-color: transparent;
+    border: none;
+    border-radius: 0 4px 4px 0;
+    padding: 0 12px;
+    cursor: pointer;
+    color: #000;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline-offset: 2px;
+    transition: color 0.3s ease;
+  }
+  .footer-contact button:hover,
+  .footer-contact button:focus {
+    color: #7a4dff;
+    outline: none;
+  }
+
+  .footer-bottom {
+    background-color: #2e1460;
+    color: #dcdcdc;
+    font-size: 13px;
+    text-align: center;
+    padding: 14px 20px;
+    max-width: 1200px;
+    margin: 0 auto 40px;
+    border-radius: 0 0 12px 12px;
+  }
+
+  @media (max-width: 768px) {
+    .subscribe-container {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .footer-main {
+      flex-direction: column;
+      gap: 32px;
+      padding-bottom: 40px;
+    }
+    .footer-column.logo-col {
+      max-width: 100%;
+    }
+    .footer-contact form {
+      max-width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+  <section class="footer-subscribe-section" aria-label="Subscribe to get updated">
+    <div class="subscribe-container">
+      <div>
+        <div class="subscribe-text">Subscribe to get updated</div>
+        <div class="subscribe-subtext">Get the latest financial tips, updates, and smart money advice right in your inbox. Stay informed, stay ahead—no spam, just value.</div>
+      </div>
+      <button class="subscribe-button" type="button" aria-label="Get started with subscription">Get started</button>
+    </div>
+  </section>
+
+  <footer aria-label="Footer">
+    <div class="footer-main">
+      <div class="footer-column logo-col">
+        <div class="footer-logo" aria-label="Brand logo with letter b">b</div>
+        <p class="footer-logo-text">Empowering better money habits through smart, secure, and simple financial tools.</p>
+        <div class="social-icons" role="list">
+          <a href="#" aria-label="Facebook" role="listitem"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter" role="listitem"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn" role="listitem"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-column" aria-labelledby="resources-title">
+        <h3 id="resources-title">Resources</h3>
+        <ul>
+          <li><a href="#">Our Agents</a></li>
+          <li><a href="#">Member Stories</a></li>
+          <li><a href="#">Video</a></li>
+          <li><a href="#">Free trial</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column" aria-labelledby="company-title">
+        <h3 id="company-title">Company</h3>
+        <ul>
+          <li><a href="#">Patnerships</a></li>
+          <li><a href="#">Terms of use</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Sitemap</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column footer-contact" aria-labelledby="getintouch-title">
+        <h3 id="getintouch-title">Get in touch</h3>
+        <form action="#" method="post" novalidate>
+          <input type="email" name="email" placeholder="Enter your mail" aria-label="Enter your mail" required />
+          <button type="submit" aria-label="Submit email">
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      Copyright 2025 ©, All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,101 @@
+/* Responsive for smaller screens */
+@media (max-width: 768px) {
+  nav {
+    padding: 15px 20px;
+    font-size: 14px;
+  }
+
+  .logo {
+    left: 20px;
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+  }
+
+  ul {
+    gap: 25px;
+  }
+
+  .auth-links {
+    right: 20px;
+    gap: 15px;
+  }
+
+  .signup-btn {
+    padding: 6px 16px;
+    font-size: 14px;
+  }
+
+  .ri-menu-fill {
+    display: block;
+  }
+
+  nav ul a {
+    color: #ffff !important;
+    font-size: 20px;
+
+  }
+
+  nav ul {
+    position: absolute;
+    right: 0;
+    top: 60px;
+    width: 50vw;
+    height: 70vh;
+    background-color: #8A4FFF;
+    z-index: 2;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0.8;
+    transform: translateX(100%);
+    transition: transform 0.5s;
+  }
+.hero {
+  padding: 20px 20px;
+}
+  .active ul {
+    transform: translateX(0%);
+  }
+
+  .active .menu {
+    display: none;
+  }
+
+  .active .close {
+    display: block;
+  }
+
+  .control .top-right {
+    margin-top: 50px;
+  }
+
+  .app-section {
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    height: 80vh;
+  }
+
+  .footer-main {
+    flex-direction: column;
+    position: relative;
+
+  }
+
+  .footer-column.logo-col {
+    width: 100%;
+  }
+
+  .footer-column {
+    width: 40%;
+  }
+
+  .responsive {
+    position: absolute;
+    top: 38%;
+    right: 1%;
+  }
+}
+
+@media (max-width: 1020px) {}
